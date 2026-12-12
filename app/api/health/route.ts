@@ -31,7 +31,12 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ ok: true, latest: data });
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
+    const e = err as { message?: string; code?: string; details?: string; hint?: string };
+    const message =
+      err instanceof Error
+        ? err.message
+        : [e?.message, e?.code && `code=${e.code}`, e?.details, e?.hint].filter(Boolean).join(" | ") ||
+          JSON.stringify(err);
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }
