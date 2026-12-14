@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Seat Reclaim
 
-## Getting Started
+A prototype for Maya, Head of IT, to find AI seats that are idle, nudge their holders, and reclaim them before renewal. Built on Next.js, Supabase and Vercel. Runs on sample data only.
 
-First, run the development server:
+- **Product note:** [product_note.md](product_note.md) covers the user, problem, decisions and what's out of scope.
+- **Context library:** [context/](context/) holds the discovery notes. The same text is in Supabase, served at `/context`.
+- **Build spec:** [spec/seat-reclaim-build-plan.md](spec/seat-reclaim-build-plan.md) covers the three slices.
+- **Design system:** [design-system/](design-system/) holds the tokens taken from the CS2 reference file.
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set these in `.env.local` (never commit it):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `SUPABASE_URL`: the project URL
+- `SUPABASE_SECRET_KEY`: the server key, used only by server code
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database
 
-## Learn More
+Migrations are in `supabase/migrations/` and must be applied in order. Tests are in `supabase/tests/`. Run them in the Supabase SQL editor by pasting the file contents.
 
-To learn more about Next.js, take a look at the following resources:
+- `0001` context library and design tokens
+- `0002` definition of "used"
+- `0003` seat and activity tables
+- `0004` sample data (50 seats, 90 days)
+- `0005` rules view
+- `0006` nudges, reclaims, action functions, and access rules
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deployed to Vercel. The `SUPABASE_URL` and `SUPABASE_SECRET_KEY` variables are set in the Vercel project, not in the repo.
 
-## Deploy on Vercel
+## Learn more
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js documentation](https://nextjs.org/docs)
