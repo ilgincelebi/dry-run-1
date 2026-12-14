@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { getSeats, summarise, type SeatRow, type Tag } from "@/lib/seats";
+import { ActionButton } from "./_components/action-button";
 
 const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
@@ -22,11 +23,19 @@ const css = `
   .headline { font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 300; letter-spacing: -0.02em; color: var(--artifact-heading); margin: 0 0 8px; line-height: 1.15; }
   .headline strong { font-weight: 600; }
   .note { font-size: 13px; color: var(--artifact-text-secondary); margin: 0; }
-  .btn { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 4px; background: var(--artifact-btn-bg); color: var(--artifact-on-brand); border: 1px solid var(--artifact-btn-bg); opacity: .45; cursor: not-allowed; }
-  .btn-hint { font-size: 12px; color: var(--artifact-text-secondary); margin: 8px 0 0; }
+  .summary-actions { margin-top: 16px; }
+  .act { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .act-btn { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+  .act-primary { background: var(--artifact-btn-bg); color: var(--artifact-on-brand); border: 1px solid var(--artifact-btn-bg); }
+  .act-primary:hover { background: var(--artifact-red-3); border-color: var(--artifact-red-3); }
+  .act-ghost { background: var(--artifact-background); color: var(--artifact-text-primary); border: 1px solid var(--artifact-border-dark); }
+  .act-ghost:hover { background: var(--artifact-background-mid); }
+  .act-msg { font-size: 12px; color: var(--artifact-text-secondary); }
+  .row-actions { margin-top: 6px; }
   .list-head { margin: 32px 0 12px; font-size: 1.05rem; font-weight: 600; color: var(--artifact-heading); }
   .row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px; background: var(--artifact-card); margin-bottom: 8px; }
   .row.head { display: none; }
+  .row-actions .act-btn { padding: 6px 10px; }
   .holder { font-weight: 600; color: var(--artifact-heading); }
   .email { font-size: 12px; color: var(--artifact-text-secondary); word-break: break-all; }
   .meta { font-size: 13px; color: var(--artifact-text-secondary); display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -34,7 +43,8 @@ const css = `
   .chip.idle { background: var(--artifact-primary-brand); color: var(--artifact-on-brand); }
   .empty { padding: 32px 16px; background: var(--artifact-card); text-align: center; color: var(--artifact-text-secondary); }
   @media (min-width: 768px) {
-    .row { grid-template-columns: 2fr 1fr 0.8fr 1fr 1.2fr 1fr; align-items: center; gap: 12px; padding: 12px 16px; }
+    .row { grid-template-columns: 1.8fr 0.8fr 0.8fr 1fr 1fr 0.9fr 1.6fr; align-items: center; gap: 12px; padding: 12px 16px; }
+    .row-actions { margin-top: 0; }
     .row.head { display: grid; background: none; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--artifact-text-secondary); padding-bottom: 6px; }
     .row .meta { display: block; }
     .row .hide-md { display: block; }
@@ -79,8 +89,9 @@ async function Dashboard() {
             <p className="note">Idle means no real prompt in the last 30 days.</p>
           </>
         )}
-        <button className="btn" disabled type="button">Nudge {idleCount} idle seats</button>
-        <p className="btn-hint">Actions arrive in Slice 3.</p>
+        <div className="summary-actions">
+          <ActionButton label={`Nudge ${idleCount} idle seats`} variant="primary" />
+        </div>
       </section>
 
       {rows.length === 0 ? (
@@ -95,6 +106,7 @@ async function Dashboard() {
             <div>Last active</div>
             <div>Tag</div>
             <div>Days since nudge</div>
+            <div>Action</div>
           </div>
           {sorted.map((r) => (
             <div className="row" key={r.id}>
@@ -107,6 +119,14 @@ async function Dashboard() {
               <div className="meta"><span>Last active: {fmtDate(r.last_active)}</span></div>
               <div><span className={`chip ${r.tag === "idle" ? "idle" : ""}`}>{TAG_LABEL[r.tag]}</span></div>
               <div className="meta hide-md"><span>Days since nudge: never</span></div>
+              <div className="row-actions">
+                {r.tag === "idle" ? (
+                  <span className="act">
+                    <ActionButton label="Nudge" variant="ghost" />
+                    <ActionButton label="Reclaim" variant="ghost" />
+                  </span>
+                ) : null}
+              </div>
             </div>
           ))}
         </>
