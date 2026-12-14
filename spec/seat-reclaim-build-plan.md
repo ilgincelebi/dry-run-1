@@ -62,7 +62,7 @@ Data: sample data only, until the owner says otherwise.
 **Tasks (requirements)**
 1. Summary at the top: "£X at risk from Y idle seats in the last 30 days". Primary button "Nudge Y idle seats", disabled with a note until Slice 3.
 2. List below: one row per seat with holder, vendor, active days (30), last active, tag, and "days since nudge" (shows "never" until Slice 3).
-3. Filters by tag and by vendor. Tagged seats show their tag and no action.
+3. No filters in this slice (vendor and tag filters are out of scope). Tagged seats show their tag and no action.
 4. Mobile-first layout: single column on phones, cards on small screens, a table from a tablet width up. Tokens from `app/tokens.css`.
 5. Data loads from the view in Slice 1 through a server route. No secret key reaches the browser.
 
@@ -74,7 +74,6 @@ Data: sample data only, until the owner says otherwise.
 - [ ] £X and Y on screen match the Slice 1 results note.
 - [ ] Layout works at 375px wide with no horizontal scroll.
 - [ ] Layout works at 1280px wide as a table.
-- [ ] Filters by tag and vendor change the list correctly.
 - [ ] Tagged rows show no action control.
 - [ ] Browser network tab shows no secret key.
 - [ ] Git: commit and push made. No keys or secrets in the commit.
@@ -119,7 +118,6 @@ Data: sample data only, until the owner says otherwise.
 **After Slice 2**
 1. Open the preview URL on a phone. Expected: summary on top, single-column list, no sideways scrolling.
 2. Open it on a laptop. Expected: table layout with the same £X and Y as Slice 1.
-3. Apply the tag filter, then the vendor filter. Expected: the list narrows each time.
 4. Look at a tagged row. Expected: no action control.
 
 **After Slice 3**
