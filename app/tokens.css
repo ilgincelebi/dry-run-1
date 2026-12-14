@@ -1,0 +1,41 @@
+/* Generated from design-system/tokens.json (CS2 for Product Managers 2). Edit tokens.json, then re-sync. */
+:root {
+  --artifact-background: #ffffff;
+  --artifact-background-light: #F3F3F3;
+  --artifact-background-mid: #DADADA;
+  --artifact-border-light: #DADADA;
+  --artifact-border-dark: #A0A2A5;
+  --artifact-text-primary: #282E37;
+  --artifact-text-secondary: #6F7377;
+  --artifact-heading: #000000;
+  --artifact-primary-brand: #EE312E;
+  --artifact-accent-text: #D3222A;
+  --artifact-btn-bg: #D3222A;
+  --artifact-on-brand: #ffffff;
+  --artifact-red-1: #EE312E;
+  --artifact-red-2: #D3222A;
+  --artifact-red-3: #AF292E;
+  --artifact-card: #F3F3F3;
+  --artifact-logo-ink: #000000;
+  --artifact-cta-bg: #000000;
+  --artifact-on-dark: #ffffff;
+  --artifact-seg-1: #EE312E; --artifact-seg-2: #282E37; --artifact-seg-3: #055CE5; --artifact-seg-4: #642FCF; --artifact-seg-5: #6F7377; --artifact-seg-6: #A0A2A5;
+  --artifact-radius-sm: 4px;
+  --artifact-radius-xs: 2px;
+  --artifact-font-sans: "Avenir Next LT Pro", "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --artifact-font-mono: "SF Mono", Consolas, monospace;
+}
+html[data-theme='dark'] {
+  --artifact-background: #14171c;
+  --artifact-background-light: #282E37;
+  --artifact-background-mid: #3a414c;
+  --artifact-border-light: #3a414c;
+  --artifact-border-dark: #6F7377;
+  --artifact-text-primary: #F3F3F3;
+  --artifact-text-secondary: #A0A2A5;
+  --artifact-heading: #ffffff;
+  --artifact-accent-text: #FF6B68;
+  --artifact-card: #282E37;
+  --artifact-logo-ink: #ffffff;
+  --artifact-seg-2: #F3F3F3; --artifact-seg-3: #0092FF; --artifact-seg-4: #8B4BFA; --artifact-seg-5: #A0A2A5; --artifact-seg-6: #6F7377;
+}
